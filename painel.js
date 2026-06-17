@@ -4,35 +4,75 @@ const listaDeVoos = [
     { codigo: "AD-300", destino: "Campinas", status: "Confirmado", portao: "02" }
 ];
 
-// Capturamos a div vazia do HTML onde os voos devem aparecer
+
 const tela = document.getElementById("telaDoAeroporto");
 
-// DESAFIO 1: A Função de Renderização Dinâmica
 function atualizarPainel(voo) {
-    let tela = document.getElementById("telaDoAeroporto").innerHTML= voo;
+    let tela = document.getElementById("telaDoAeroporto").innerHTML = voo;
 }
-function atualizarPainel2(){
-    let tela = document.getElementById("telaDoAeroporto").innerHTML='';
+function atualizarPainel2() {
+    let tela = document.getElementById("telaDoAeroporto").innerHTML = '';
 }
-    
-    // Passo 2: Percorrer o Array (Pesquise: "JavaScript forEach MDN")
-
-    listaDeVoos.forEach(voo => {
-        // [AQUI FALTA CÓDIGO!]
-        const div = document.createElement("div");
-        div.classList.add("card-voo");
-
-        const tituloVoo = document.createElement("p");
-        tituloVoo.innerHTML=voo.codigo;
-
-        document.body.appendChild(div);
-        div.appendChild(tituloVoo);
-             // 2. Coloque a classe CSS "card-voo" nessa div (Pesquise: "classList.add W3Schools")
-        // 3. Coloque o texto do voo dentro da div (Pesquise: "innerHTML")
-        // 4. Prenda essa nova div dentro da "tela" (Pesquise: "appendChild MDN")
-    });
 
 
-// Executando a função para desenhar a tela inicial
+
+listaDeVoos.forEach(voo => {
+
+    const div = document.createElement("div");
+    div.classList.add("card-voo");
+
+    const tituloVoo = document.createElement("p");
+    tituloVoo.innerHTML = voo.codigo;
+
+    document.body.appendChild(div);
+    div.appendChild(tituloVoo);
+
+});
+
+// 1. Capturando o Formulário e os Campos de Texto
+const formulario = document.getElementById("formDespacho");
+const campoCodigo = document.getElementById("inputCodigo");
+const campoDestino = document.getElementById("inputDestino");
+
+// 2. Adicionando o "Ouvinte de Evento" no envio (submit) do formulário
+formulario.addEventListener("submit", function (evento) {
+
+    // DESAFIO 1: Impedir o recarregamento da página!
+    // PESQUISE NO GOOGLE: "JavaScript prevent form submit reload MDN"
+    // [COLOQUE O CÓDIGO AQUI]
+ evento.preventDefault();
+    // DESAFIO 2: Capturar o texto que o despachante digitou nos inputs
+    // PESQUISE NO GOOGLE: "JavaScript get input value W3Schools"
+    // let codigoDigitado = [COLOQUE O CÓDIGO AQUI];
+    let codigoDigitado= document.getElementById("campoCodigo").value = "";
+    // let destinoDigitado = [COLOQUE O CÓDIGO AQUI];
+let destinoDigitado=document.getElementById("campoDestino").value = "";
+    // DESAFIO 3: Criar um novo objeto e atualizar a tela
+    // a) Crie um novo objeto literal de Voo com os dados capturados
+      let valores ={
+       codigoDigitado= campoCodigo,
+       destinoDigitado=campoCodigo,
+      };
+
+    let novoVoo = {
+        codigo: codigoDigitado,
+        destino: destinoDigitado,
+        status: "Embarque",
+        portao: "TBA" // To Be Announced (A definir)
+        
+    };
+
+    // b) Adicione este novo voo dentro do Array 'listaDeVoos' (Lembra do push?)
+    listaDeVoos.push(codigoDigitado,destinoDigitado);
+
+    // c) Chame a função atualizarPainel() da aula passada para desenhar a tela novamente!
+
+    // d) Opcional: Limpe os campos de texto para o próximo cadastro.
+    // campoCodigo.value = ""; 
+});
+
+
+
+
 atualizarPainel();
 
