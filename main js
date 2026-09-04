@@ -1,0 +1,42 @@
+// ARQUIVO: main.js (TUDO MISTURADO - NÃO FAÇA ISSO!)
+
+// 1. A CLASSE MISTURADA NO MAIN
+class TorreDeControle {
+    constructor() {
+        this.nome = "Torre Central";
+        this.pistaOcupada = false;
+    }
+    autorizarPouso(voo) {
+        if (this.pistaOcupada) return `Pista ocupada, ${voo} arremeta!`;
+        this.pistaOcupada = true;
+        return `Pouso autorizado para ${voo}.`;
+    }
+}
+import TorreDeControle from "torre.js";
+
+// 2. O BUG DAS MÚLTIPLAS TORRES
+let torreGeral = new TorreDeControle(); // Instância 1
+let torreEmergencia = new TorreDeControle(); // Instância 2 (ERRO ARQUITETURAL!)
+
+// 3. A LÓGICA DE TELA (DOM) MISTURADA
+document.getElementById("btnPousoGeral").addEventListener("click", () => {
+    console.log(torreGeral.autorizarPouso("G3-100")); 
+});
+
+// A torre de emergência acha que a pista está livre e autoriza também, causando colisão!
+document.getElementById("btnPousoEmergencia").addEventListener("click", () => {
+    console.log(torreEmergencia.autorizarPouso("AZ-999")); 
+
+
+});
+
+let torre1 = new TorreDeControle();
+let torre2 = new TorreDeControle();
+
+// Esse log OBRIGATORIAMENTE tem que imprimir 'true' se o Singleton estiver certo!
+console.log(torre1 === torre2);
+
+// 1. Capturando o Formulário e os Campos de Texto
+const formulario = document.getElementById("formDespacho");
+const campoCodigo = document.getElementById("inputCodigo");
+const campoDestino = document.getElementById("inputDestino");
